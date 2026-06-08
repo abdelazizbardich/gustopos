@@ -123,6 +123,7 @@ async def category_selected(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         return await show_cart_inline(query, context)
 
     category_id = int(query.data.split("_")[1])
+    context.user_data["current_category_id"] = category_id
     try:
         products = await backend.get_products(category_id)
     except Exception:
@@ -149,6 +150,9 @@ async def product_selected(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     await query.answer()
     lang = get_lang(context)
 
+    if query.data == "show_cart":
+        return await show_cart_inline(query, context)
+
     if query.data == "back_categories":
         try:
             categories = await backend.get_categories()
@@ -171,9 +175,10 @@ async def product_selected(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
     total = cart_total(cart)
     await query.answer(t("item_added", lang, name=name), show_alert=False)
+    cat_id = context.user_data.get("current_category_id", 1)
     keyboard = [
         [InlineKeyboardButton(t("cart", lang) + f" ({len(cart)} items — ${total:.2f})", callback_data="show_cart")],
-        [InlineKeyboardButton(t("back", lang), callback_data=f"cat_{product_id}")],
+        [InlineKeyboardButton(t("back", lang), callback_data=f"cat_{cat_id}")],
     ]
     await query.edit_message_reply_markup(reply_markup=InlineKeyboardMarkup(keyboard))
     return BROWSE_PRODUCTS
