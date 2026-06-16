@@ -1,0 +1,14 @@
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.local
+**/dist
+**/build
+uploads/
+*.egg-info/
+.venv/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
