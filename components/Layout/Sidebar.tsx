@@ -31,7 +31,7 @@ export default function Sidebar() {
   return (
     <aside className="flex flex-col w-60 min-h-screen bg-sidebar-bg text-sidebar-text">
       <div className="px-6 py-5 border-b border-white/10">
-        <p className="text-xs font-semibold uppercase tracking-widest text-sidebar-text/60">Admin Panel</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-green-400">Admin Panel</p>
         <h1 className="text-lg font-bold text-white mt-0.5">Kitchen Central</h1>
       </div>
 
